@@ -10,7 +10,7 @@ package de.schiffahoi.model;
  * BRENNT  - Schiff wurde getroffen, ist aber noch nicht versenkt
  * SUNK    - Schiff ist vollständig versenkt
  */
-public enum ZellZustand {
+public enum Zellstatus {
     WASSER,
     SCHIFF,
     HIT,

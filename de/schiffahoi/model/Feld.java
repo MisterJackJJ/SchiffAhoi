@@ -7,18 +7,18 @@ package de.schiffahoi.model;
  */
 public class Feld {
 
-    private ZellZustand zustand;
+    private Zellstatus zustand;
 
     /** Eine neue Zelle startet immer als WASSER. */
     public Feld() {
-        this.zustand = ZellZustand.WASSER;
+        this.zustand = Zellstatus.WASSER;
     }
 
-    public ZellZustand getZustand() {
+    public Zellstatus getZustand() {
         return zustand;
     }
 
-    public void setZustand(ZellZustand zustand) {
+    public void setZustand(Zellstatus zustand) {
         this.zustand = zustand;
     }
 
