@@ -6,15 +6,17 @@ package de.schiffahoi.model;
  */
 public class Spielfeld {
 
-    public static final int GROESSE = 10;
-
+    public final int zeilen;
+    public final int spalten;
     private final Feld[][] felder;
 
     /** Erzeugt ein leeres Spielfeld, alle Zellen starten als WASSER. */
-    public Spielfeld() {
-        felder = new Feld[GROESSE][GROESSE];
-        for (int zeile = 0; zeile < GROESSE; zeile++) {
-            for (int spalte = 0; spalte < GROESSE; spalte++) {
+    public Spielfeld(int zeilen, int spalten) {
+        this.zeilen = zeilen;
+        this.spalten = spalten;
+        felder = new Feld[zeilen][spalten];
+        for (int zeile = 0; zeile < zeilen; zeile++) {
+            for (int spalte = 0; spalte < spalten; spalte++) {
                 felder[zeile][spalte] = new Feld();
             }
         }
@@ -25,7 +27,7 @@ public class Spielfeld {
      * Beide Indizes laufen von 0 bis 9.
      */
     public Feld getFeld(int zeile, int spalte) {
-        if (zeile < 0 || zeile >= GROESSE || spalte < 0 || spalte >= GROESSE) {
+        if (zeile < 0 || zeile >= zeilen || spalte < 0 || spalte >= spalten) {
             throw new IllegalArgumentException(
                     "Position au\u00dferhalb des Spielfelds: " + zeile + "," + spalte);
         }

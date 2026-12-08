@@ -9,11 +9,12 @@ import java.util.List;
  */
 public class Modell {
 
+    
     private final Spielfeld spielfeld;
     private final Flotte flotte;
 
     public Modell() {
-        this.spielfeld = new Spielfeld();
+        this.spielfeld = new Spielfeld(10,10);
         this.flotte = new Flotte();
     }
 
