@@ -11,15 +11,16 @@ public class Modell {
 
     private final Spielfeld spielfeld;
     private final Flotte flotte;
+    private final View view;
 
     public Modell() {
-        this.spielfeld = new Spielfeld(10, 10);
-        this.flotte = new Flotte();
+        this(10, 10);
     }
 
     public Modell(int zeilen, int spalten) {
         this.spielfeld = new Spielfeld(zeilen, spalten);
         this.flotte = new Flotte();
+        this.view = new View();
     }
 
     public Spielfeld getSpielfeld() {
@@ -28,6 +29,16 @@ public class Modell {
 
     public Flotte getFlotte() {
         return flotte;
+    }
+
+    /** Zeigt das Spielfeld über die View auf der Konsole an. */
+    public void zeigeSpielfeld() {
+        view.zeigeSpielfeld(spielfeld);
+    }
+
+    /** Zeigt eine Meldung über die View auf der Konsole an. */
+    public void zeigeMeldung(String meldung) {
+        view.zeigeMeldung(meldung);
     }
 
     /**
