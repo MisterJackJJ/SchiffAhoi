@@ -31,9 +31,9 @@ public class Modell {
         return flotte;
     }
 
-    /** Zeigt das Spielfeld über die View auf der Konsole an. */
+    /** Zeigt das Spielfeld (inkl. Schiffsteiltypen) über die View an. */
     public void zeigeSpielfeld() {
-        view.zeigeSpielfeld(spielfeld);
+        view.zeigeSpielfeld(spielfeld, flotte);
     }
 
     /** Zeigt eine Meldung über die View auf der Konsole an. */
