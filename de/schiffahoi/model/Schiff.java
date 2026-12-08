@@ -40,12 +40,11 @@ public class Schiff {
      * @param zeile    Startzeile (0-9)
      * @param spalte  Startspalte (0-9)
      * @param laenge  Anzahl der Felder
-     * @param ausrichtung HORIZONTAL oder VERTIKAL
+     * @param ausrichtung H oder V
      */
-    public static Schiff platzieren(String name, Spielfeld spielfeld,
-                                    int zeile, int spalte, int laenge, Ausrichtung ausrichtung) {
-        int dz = ausrichtung == Ausrichtung.VERTIKAL ? 1 : 0;
-        int ds = ausrichtung == Ausrichtung.HORIZONTAL ? 1 : 0;
+    public static Schiff platzieren(String name, Spielfeld spielfeld, int zeile, int spalte, int laenge, Ausrichtung ausrichtung) {
+        int dz = ausrichtung == Ausrichtung.V ? 1 : 0;
+        int ds = ausrichtung == Ausrichtung.H ? 1 : 0;
 
         List<Schiffsteil> teile = new ArrayList<>();
         for (int i = 0; i < laenge; i++) {
@@ -74,10 +73,6 @@ public class Schiff {
 
     public Ausrichtung getAusrichtung() {
         return ausrichtung;
-    }
-
-    public boolean istHorizontal() {
-        return ausrichtung == Ausrichtung.HORIZONTAL;
     }
 
     public List<Schiffsteil> getTeile() {
