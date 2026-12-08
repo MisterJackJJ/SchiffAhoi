@@ -9,12 +9,16 @@ import java.util.List;
  */
 public class Modell {
 
-    
     private final Spielfeld spielfeld;
     private final Flotte flotte;
 
     public Modell() {
-        this.spielfeld = new Spielfeld(10,10);
+        this.spielfeld = new Spielfeld(10, 10);
+        this.flotte = new Flotte();
+    }
+
+    public Modell(int zeilen, int spalten) {
+        this.spielfeld = new Spielfeld(zeilen, spalten);
         this.flotte = new Flotte();
     }
 
@@ -43,8 +47,8 @@ public class Modell {
         int dz = ausrichtung == Ausrichtung.V ? 1 : 0;
         int ds = ausrichtung == Ausrichtung.H ? 1 : 0;
         if (zeile < 0 || spalte < 0
-                || zeile + dz * (laenge - 1) >= Spielfeld.GROESSE
-                || spalte + ds * (laenge - 1) >= Spielfeld.GROESSE) {
+                || zeile + dz * (laenge - 1) >= spielfeld.zeilen
+                || spalte + ds * (laenge - 1) >= spielfeld.spalten) {
             throw new IllegalArgumentException(
                     "Schiff passt nicht auf das Spielfeld (Start " + zeile + "," + spalte
                             + ", Länge " + laenge + ", " + ausrichtung + ").");
